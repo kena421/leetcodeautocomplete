@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "LeetCode Autocomplete & DSA Copilot",
+  "version": "1.0.0",
+  "description": "High-performance autocomplete, keyword matching, context-aware variable suggestion, and advanced DSA templates for LeetCode's Monaco Editor.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.leetcode.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.leetcode.com/*"],
+      "js": ["content-isolated.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://*.leetcode.com/*"],
+      "js": ["templates.js", "content-main.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {
+    "128": "icon.png"
+  },
+  "action": {
+    "default_icon": "icon.png",
+    "default_popup": "popup/popup.html",
+    "default_title": "LeetCode Autocomplete Config"
+  }
+}
