@@ -13,7 +13,7 @@
   --accent-gradient: linear-gradient(135deg, #8b5cf6, #06b6d4);
   --accent-glow: rgba(139, 92, 246, 0.3);
   --shadow-glow: 0 8px 32px 0 rgba(139, 92, 246, 0.15);
-  --font-family: 'Outfit', sans-serif;
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 * {
@@ -502,6 +502,80 @@ input:checked + .slider:before {
 .btn-delete:hover {
   color: #ef4444;
   background-color: rgba(239, 68, 68, 0.1);
+}
+
+.snippet-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.btn-icon {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon.btn-edit:hover {
+  color: var(--accent-cyan);
+  background-color: rgba(6, 182, 212, 0.12);
+}
+
+.btn-icon.btn-delete:hover {
+  color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.card-header-row,
+.section-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.io-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  border-radius: 5px;
+  padding: 3px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-ghost:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-cyan);
+  background: rgba(6, 182, 212, 0.08);
+}
+
+.form-error {
+  font-size: 11.5px;
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 6px;
+  padding: 7px 10px;
+}
+
+.hidden {
+  display: none !important;
 }
 
 .empty-state {

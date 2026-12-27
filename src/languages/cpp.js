@@ -1,0 +1,171 @@
+// C++ language pack (keywords, type suggestions, type & class/struct parsers).
+
+(function(root) {
+  const LC = root.LeetCodeAuto;
+
+  const KEYWORDS = [
+    "int", "long", "double", "float", "char", "string", "bool", "void",
+    "auto", "const", "static", "class", "struct", "public", "private",
+    "protected", "if", "else", "switch", "case", "default", "while",
+    "do", "for", "break", "continue", "return", "vector", "list",
+    "deque", "queue", "priority_queue", "stack", "set", "unordered_set",
+    "map", "unordered_map", "pair", "make_pair", "push_back", "pop_back",
+    "size", "empty", "begin", "end", "insert", "erase", "find", "count",
+    "std", "using", "namespace", "include", "define", "true", "false",
+    "nullptr", "max", "min", "sort", "reverse", "lower_bound", "upper_bound"
+  ];
+
+  const TYPE_SUGGESTIONS = {
+    queue: [
+      { label: "push", insertText: "push(${1:val})", detail: "void push(const T& val)", doc: "Inserts an element at the back of the queue." },
+      { label: "pop", insertText: "pop()", detail: "void pop()", doc: "Removes the front element of the queue." },
+      { label: "front", insertText: "front()", detail: "T& front()", doc: "Returns a reference to the front element." },
+      { label: "back", insertText: "back()", detail: "T& back()", doc: "Returns a reference to the back element." },
+      { label: "size", insertText: "size()", detail: "size_t size()", doc: "Returns the number of elements." },
+      { label: "empty", insertText: "empty()", detail: "bool empty()", doc: "Returns whether the queue is empty." }
+    ],
+    priority_queue: [
+      { label: "push", insertText: "push(${1:val})", detail: "void push(const T& val)", doc: "Inserts an element into the priority queue." },
+      { label: "emplace", insertText: "emplace(${1:args})", detail: "void emplace(Args&&...)", doc: "Constructs and inserts an element in-place." },
+      { label: "pop", insertText: "pop()", detail: "void pop()", doc: "Removes the top element." },
+      { label: "top", insertText: "top()", detail: "const T& top()", doc: "Returns a reference to the top element." },
+      { label: "size", insertText: "size()", detail: "size_t size()", doc: "Returns the number of elements." },
+      { label: "empty", insertText: "empty()", detail: "bool empty()", doc: "Returns whether the priority queue is empty." }
+    ],
+    vector: [
+      { label: "push_back", insertText: "push_back(${1:val})", detail: "void push_back(const T& val)", doc: "Adds a new element at the end of the vector." },
+      { label: "emplace_back", insertText: "emplace_back(${1:args})", detail: "void emplace_back(Args&&...)", doc: "Constructs an element in-place at the end." },
+      { label: "pop_back", insertText: "pop_back()", detail: "void pop_back()", doc: "Removes the last element." },
+      { label: "back", insertText: "back()", detail: "T& back()", doc: "Returns a reference to the last element." },
+      { label: "front", insertText: "front()", detail: "T& front()", doc: "Returns a reference to the first element." },
+      { label: "size", insertText: "size()", detail: "size_t size()", doc: "Returns the number of elements." },
+      { label: "empty", insertText: "empty()", detail: "bool empty()", doc: "Returns whether the vector is empty." },
+      { label: "clear", insertText: "clear()", detail: "void clear()", doc: "Removes all elements." },
+      { label: "resize", insertText: "resize(${1:n})", detail: "void resize(size_t n)", doc: "Resizes the vector to contain n elements." },
+      { label: "begin", insertText: "begin()", detail: "iterator begin()", doc: "Returns iterator to the beginning." },
+      { label: "end", insertText: "end()", detail: "iterator end()", doc: "Returns iterator to the end." }
+    ],
+    stack: [
+      { label: "push", insertText: "push(${1:val})", detail: "void push(const T& val)", doc: "Pushes an element onto the stack." },
+      { label: "pop", insertText: "pop()", detail: "void pop()", doc: "Removes the top element." },
+      { label: "top", insertText: "top()", detail: "T& top()", doc: "Returns a reference to the top element." },
+      { label: "size", insertText: "size()", detail: "size_t size()", doc: "Returns the number of elements." },
+      { label: "empty", insertText: "empty()", detail: "bool empty()", doc: "Returns whether the stack is empty." }
+    ],
+    map: [
+      { label: "find", insertText: "find(${1:key})", detail: "iterator find(const K& key)", doc: "Finds an element with specific key." },
+      { label: "count", insertText: "count(${1:key})", detail: "size_t count(const K& key)", doc: "Returns number of elements matching key." },
+      { label: "contains", insertText: "contains(${1:key})", detail: "bool contains(const K& key)", doc: "Checks if map contains key (C++20)." },
+      { label: "erase", insertText: "erase(${1:key})", detail: "size_t erase(const K& key)", doc: "Removes element with the given key." },
+      { label: "size", insertText: "size()", detail: "size_t size()", doc: "Returns the number of elements." },
+      { label: "empty", insertText: "empty()", detail: "bool empty()", doc: "Returns whether the map is empty." },
+      { label: "clear", insertText: "clear()", detail: "void clear()", doc: "Removes all elements." }
+    ],
+    set: [
+      { label: "insert", insertText: "insert(${1:val})", detail: "insert(const T& val)", doc: "Inserts value into the set." },
+      { label: "erase", insertText: "erase(${1:val})", detail: "erase(const T& val)", doc: "Removes value from the set." },
+      { label: "find", insertText: "find(${1:val})", detail: "iterator find(const T& val)", doc: "Finds an element equal to val." },
+      { label: "count", insertText: "count(${1:val})", detail: "size_t count(const T& val)", doc: "Returns 1 if present, else 0." },
+      { label: "contains", insertText: "contains(${1:val})", detail: "bool contains(const T& val)", doc: "Checks if set contains val (C++20)." },
+      { label: "size", insertText: "size()", detail: "size_t size()", doc: "Returns the number of elements." },
+      { label: "empty", insertText: "empty()", detail: "bool empty()", doc: "Returns whether the set is empty." },
+      { label: "clear", insertText: "clear()", detail: "void clear()", doc: "Removes all elements." }
+    ],
+    string: [
+      { label: "size", insertText: "size()", detail: "size_t size()", doc: "Returns the length of the string." },
+      { label: "length", insertText: "length()", detail: "size_t length()", doc: "Returns the length of the string." },
+      { label: "empty", insertText: "empty()", detail: "bool empty()", doc: "Returns whether the string is empty." },
+      { label: "push_back", insertText: "push_back(${1:ch})", detail: "void push_back(char c)", doc: "Appends character to the end." },
+      { label: "pop_back", insertText: "pop_back()", detail: "void pop_back()", doc: "Removes the last character." },
+      { label: "substr", insertText: "substr(${1:pos}, ${2:len})", detail: "string substr(pos, len)", doc: "Returns a substring." },
+      { label: "find", insertText: "find(${1:str})", detail: "size_t find(str)", doc: "Searches for the first occurrence of str." }
+    ]
+  };
+
+  const IGNORED_KEYWORDS = new Set([
+    "class", "struct", "return", "throw", "new", "delete", "public", "private",
+    "protected", "if", "else", "while", "for", "switch", "case", "using",
+    "namespace", "const", "static", "auto", "void", "bool", "int", "long",
+    "double", "float", "char", "typename"
+  ]);
+
+  function normalizeType(rawType) {
+    const t = (rawType || "").replace(/^std::/, "");
+    if (t === "unordered_map") return "map";
+    if (t === "unordered_set") return "set";
+    return t;
+  }
+
+  function parseVariableTypes(text) {
+    const clean = LC.utils.stripCommentsAndStrings(text, "cpp");
+    const typeMap = {};
+    // Handles: `std::vector<int>& nums`, `const unordered_map<int, int>& mp = ...`, `queue<int> q;`
+    const declRegex = /\b(?:const\s+)?(?:std::)?([a-zA-Z_][a-zA-Z0-9_]*)(?:\s*<[^;{}()=<>]+>)?\s*[*&]?\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*(?:[=;{},)])/g;
+    let match;
+    while ((match = declRegex.exec(clean)) !== null) {
+      const rawType = match[1];
+      const varName = match[2];
+      if (IGNORED_KEYWORDS.has(rawType) || IGNORED_KEYWORDS.has(varName)) continue;
+      typeMap[varName] = normalizeType(rawType);
+    }
+    return typeMap;
+  }
+
+  function parseCustomClasses(text) {
+    const clean = LC.utils.stripCommentsAndStrings(text, "cpp");
+    const classes = {};
+    const classRegex = /\b(?:class|struct)\s+([a-zA-Z_][a-zA-Z0-9_]*)/g;
+    let match;
+
+    while ((match = classRegex.exec(clean)) !== null) {
+      const className = match[1];
+      const openIdx = clean.indexOf("{", match.index);
+      if (openIdx === -1) continue;
+      const closeIdx = LC.utils.findMatchingBrace(clean, openIdx);
+      if (closeIdx === -1) continue;
+
+      const body = clean.substring(openIdx + 1, closeIdx);
+      const statements = LC.utils.getTopLevelStatements(body);
+      const methods = [];
+      const fields = [];
+
+      for (const stmt of statements) {
+        const line = stmt.header.replace(/^(public|private|protected)\s*:\s*/, "").trim();
+        if (!line) continue;
+
+        const mMatch = line.match(/\b([a-zA-Z_][a-zA-Z0-9_]*)\s*\(([^)]*)\)/);
+        if (mMatch && stmt.hasBody) {
+          const methodName = mMatch[1];
+          if (methodName !== className && !IGNORED_KEYWORDS.has(methodName)) {
+            methods.push({ name: methodName, args: mMatch[2] });
+          }
+          continue;
+        }
+
+        if (!stmt.hasBody) {
+          const fMatch = line.match(/^(?:static\s+|const\s+)?([a-zA-Z_][a-zA-Z0-9_:<>,\s*&]*?)\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*(?:=.*)?$/);
+          if (fMatch) {
+            const fieldType = fMatch[1].trim();
+            const fieldName = fMatch[2].trim();
+            if (!IGNORED_KEYWORDS.has(fieldType.split(/\s+/)[0]) && !fields.some((f) => f.name === fieldName)) {
+              fields.push({ name: fieldName, type: fieldType });
+            }
+          }
+        }
+      }
+
+      classes[className] = { methods, fields };
+    }
+
+    return classes;
+  }
+
+  LC.registerLanguage({
+    id: "cpp",
+    aliases: ["cpp17", "cpp20", "c++"],
+    keywords: KEYWORDS,
+    typeSuggestions: TYPE_SUGGESTIONS,
+    parseVariableTypes,
+    parseCustomClasses
+  });
+})(typeof globalThis !== "undefined" ? globalThis : window);

@@ -1,34 +1,44 @@
-// Isolated-world content script for LeetCode Autocomplete
-// Acts as a bridge between Chrome Extension Storage and the Page (Main World) Script
+// Isolated-world bridge between chrome.storage.local and the MAIN world script.
+// Enforces event.source === window and exact targetOrigin, and proactively pushes
+// initial settings to prevent startup race conditions.
 
-// Listen for messages from the page context (MAIN world)
-window.addEventListener("message", (event) => {
-  // Verify message origin and signature
-  if (event.data && event.data.source === "leetcode-autocomplete-main") {
-    const { action } = event.data;
+(function() {
+  function getTargetOrigin() {
+    if (window.location && window.location.origin && window.location.origin !== "null") {
+      return window.location.origin;
+    }
+    return "*";
+  }
 
-    if (action === "getSettings") {
-      // Fetch latest settings from storage and send them to the main world
-      chrome.storage.local.get(null, (settings) => {
-        window.postMessage({
+  function pushSettings() {
+    chrome.storage.local.get(null, (settings) => {
+      window.postMessage(
+        {
           source: "leetcode-autocomplete-isolated",
           action: "settingsUpdate",
-          settings: settings
-        }, "*");
-      });
-    }
-  }
-});
-
-// Reactively watch for changes in extension settings
-chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === "local") {
-    chrome.storage.local.get(null, (settings) => {
-      window.postMessage({
-        source: "leetcode-autocomplete-isolated",
-        action: "settingsUpdate",
-        settings: settings
-      }, "*");
+          settings: settings || {}
+        },
+        getTargetOrigin()
+      );
     });
   }
-});
+
+  // Answer explicit requests from the MAIN world
+  window.addEventListener("message", (event) => {
+    if (event.source !== window) return;
+    if (window.location.origin !== "null" && event.origin !== window.location.origin) return;
+    if (event.data && event.data.source === "leetcode-autocomplete-main" && event.data.action === "getSettings") {
+      pushSettings();
+    }
+  });
+
+  // Reactively sync changes made in the popup or other tabs
+  chrome.storage.onChanged.addListener((_changes, area) => {
+    if (area === "local") {
+      pushSettings();
+    }
+  });
+
+  // Proactively push initial settings on load
+  pushSettings();
+})();
