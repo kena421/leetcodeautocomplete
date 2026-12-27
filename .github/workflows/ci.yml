@@ -53,3 +53,4 @@ jobs:
         run: |
           node tests/run-tests.js
           node tests/cpp.test.js
+          node tests/suggestions-quality.test.js
