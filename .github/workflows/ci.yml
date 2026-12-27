@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate manifest.json and referenced files
+        run: |
+          node -e '
+            const fs = require("fs");
+            const manifest = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
+            if (manifest.manifest_version !== 3) throw new Error("Expected manifest_version 3");
+            for (const key of ["name", "version", "description"]) {
+              if (!manifest[key]) throw new Error(`Missing manifest field: ${key}`);
+            }
+            const files = new Set();
+            if (manifest.background?.service_worker) files.add(manifest.background.service_worker);
+            if (manifest.action?.default_popup) files.add(manifest.action.default_popup);
+            if (manifest.action?.default_icon) files.add(manifest.action.default_icon);
+            for (const icon of Object.values(manifest.icons || {})) files.add(icon);
+            for (const cs of manifest.content_scripts || []) {
+              for (const js of cs.js || []) files.add(js);
+              for (const css of cs.css || []) files.add(css);
+            }
+            for (const f of files) {
+              if (!fs.existsSync(f)) throw new Error(`Missing file referenced in manifest.json: ${f}`);
+            }
+            console.log("manifest.json OK (" + files.size + " referenced files verified)");
+          '
+
+      - name: Check JavaScript syntax
+        run: |
+          for file in background.js content-isolated.js content-main.js templates.js popup/popup.js; do
+            echo "Checking $file"
+            node --check "$file"
+          done

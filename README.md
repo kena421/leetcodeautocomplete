@@ -2,6 +2,7 @@
 
 A lightweight Manifest V3 Chrome extension that adds smart autocomplete, context-aware dot completion, local buffer suggestions, and reusable DSA templates directly inside LeetCode's Monaco Editor.
 
+[![CI](https://github.com/kena421/leetcodeautocomplete/actions/workflows/ci.yml/badge.svg)](https://github.com/kena421/leetcodeautocomplete/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-brightgreen.svg)
 
@@ -84,6 +85,10 @@ Contributions, bug reports, and new DSA templates are welcome! Please read [CONT
 ## Security
 
 Please report security issues privately as described in [SECURITY.md](SECURITY.md).
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## License
 
