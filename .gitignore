@@ -1,0 +1,32 @@
+# macOS & OS files
+.DS_Store
+._*
+Thumbs.db
+
+# Extension packages & signing keys
+*.pem
+*.crx
+*.zip
+*.xpi
+web-ext-artifacts/
+
+# Dependencies & build output
+node_modules/
+dist/
+build/
+
+# Environment & local secrets
+.env
+.env.*
+*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
