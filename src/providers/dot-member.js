@@ -53,7 +53,7 @@
           const isSnippet = sug.insertText.includes("${");
           const item = {
             label: sug.label,
-            kind: methodKind,
+            kind: sug.kind === "Field" ? fieldKind : methodKind,
             insertText: sug.insertText,
             detail: sug.detail || "",
             documentation: sug.doc || "",

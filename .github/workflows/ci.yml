@@ -50,4 +50,6 @@ jobs:
           done
 
       - name: Run unit tests
-        run: node tests/run-tests.js
+        run: |
+          node tests/run-tests.js
+          node tests/cpp.test.js
