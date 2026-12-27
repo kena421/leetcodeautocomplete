@@ -1,4 +1,5 @@
 // Cached buffer word extractor.
+// Includes 2-letter identifiers (e.g. st, pq, mp, dp, lo, hi) common in DSA code.
 
 (function(root) {
   const LC = root.LeetCodeAuto;
@@ -7,15 +8,15 @@
     return LC.cache.getOrCompute(model, normLang, "bufferWords", () => {
       const text = model.getValue();
       const regex = /\b[a-zA-Z_][a-zA-Z0-9_]*\b/g;
-      const words = new Set();
+      const counts = new Map();
       let match;
       while ((match = regex.exec(text)) !== null) {
         const word = match[0];
-        if (word.length > 2) {
-          words.add(word);
+        if (word.length >= 2) {
+          counts.set(word, (counts.get(word) || 0) + 1);
         }
       }
-      return Array.from(words);
+      return Array.from(counts.entries()).map(([word, count]) => ({ word, count }));
     });
   }
 

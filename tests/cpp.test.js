@@ -361,6 +361,32 @@ test("sortText priority: custom snippet < built-in template < buffer word < keyw
   assert.ok(buf.sortText < kw.sortText, "Buffer word must outrank keyword");
 });
 
+test("Declared 2-char variable `st` is suggested above `stack` keyword even when fully typed", () => {
+  const code = `class Solution {
+public:
+    bool isValid(string s) {
+        stack<char> st;
+
+        for(int i = 0; i < s.size(); i++){
+            char c = s[i];
+
+            if(c == '{' || c == '(' || c == '['){
+                st
+            }
+        }
+    }
+};`;
+  const model = makeModel(code, "cpp");
+  const pos = cursorAfter(code, "                st");
+  const res = LC.engine.buildCompletionResult(model, pos, "cpp").suggestions;
+  const stItem = res.find((s) => s.label === "st");
+  const stackKw = res.find((s) => s.label === "stack");
+  assert.ok(stItem, `Expected local variable 'st' in suggestions`);
+  assert.ok(stackKw, `Expected 'stack' keyword in suggestions`);
+  assert.ok(stItem.sortText < stackKw.sortText, `'st' variable (${stItem.sortText}) must outrank 'stack' keyword (${stackKw.sortText})`);
+  assert.ok(stItem.detail.includes("stack"), `Expected 'st' detail to show its type 'stack' (got: ${stItem.detail})`);
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\nSummary: ${results.length - failed.length}/${results.length} passed, ${failed.length} failed.`);
 if (failed.length > 0) process.exit(1);
